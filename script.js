@@ -1,20 +1,29 @@
 /* -PsudoCode-
+SET up VAR computerChoice
 CALL getComputerChoice()
     COMPUTE random number
         CALL Math.random()
         - Generates a random number >= 0 & < 1
-    DECLARE Choice
     CONDITIONAL
         IF number <= .33
             SET Choice = "Rock"
-        IF number >= .34 && <= .66
+        ELSE IF number >= .34 && <= .66
             SET Choice = "Paper"
-        IF number >= .67
+        ELSE
             SET Choice = "Scissors"
     RETURN Choice
  */
 
-// rps = rock, paper, scissors
-function getComputerChoice(rps) {
+let computerChoice = Math.random()
 
+function getComputerChoice() {
+    if (computerChoice <= .33) {
+        computerChoice = "Rock"
+    } else if (computerChoice >= .34 && computerChoice <= .66) {
+        computerChoice = "Paper"
+    } else {
+        computerChoice = "Scissors"
+    }
 }
+getComputerChoice()
+console.log(computerChoice)
