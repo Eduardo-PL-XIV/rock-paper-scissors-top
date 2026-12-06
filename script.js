@@ -1,6 +1,6 @@
 /* -PsudoCode-
 SET up VAR computerChoice
-CALL getComputerChoice()
+CREATE getComputerChoice()
     COMPUTE random number
         CALL Math.random()
         - Generates a random number >= 0 & < 1
@@ -14,9 +14,9 @@ CALL getComputerChoice()
     RETURN Choice
  */
 
-let computerChoice = Math.random()
-
 function getComputerChoice() {
+    let computerChoice = Math.random();
+
     if (computerChoice <= .33) {
         computerChoice = "Rock"
     } else if (computerChoice >= .34 && computerChoice <= .66) {
@@ -24,6 +24,19 @@ function getComputerChoice() {
     } else {
         computerChoice = "Scissors"
     }
+    return computerChoice
 }
-getComputerChoice()
-console.log(computerChoice)
+console.log(getComputerChoice())
+
+/* -PsudoCode-
+CREATE getHumanChoice()
+    LET humanChoice to PROMPT user "Pick Rock, Paper, or Scissors"
+    return humanChoice
+*/
+
+function getHumanChoice() {
+    let humanChoice = prompt("Pick Rock, Paper, or Scissors")
+    return humanChoice
+}
+
+console.log(getHumanChoice())
