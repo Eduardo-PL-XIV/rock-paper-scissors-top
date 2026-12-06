@@ -1,9 +1,7 @@
 /* -PsudoCode-
-SET up VAR computerChoice
 CREATE getComputerChoice()
-    COMPUTE random number
-        CALL Math.random()
-        - Generates a random number >= 0 & < 1
+    CREATE computerChoice = Math.random()
+        Personal note - Generates a random number >= 0 & < 1
     CONDITIONAL
         IF number <= .33
             SET Choice = "Rock"
@@ -30,7 +28,7 @@ console.log(getComputerChoice())
 
 /* -PsudoCode-
 CREATE getHumanChoice()
-    LET humanChoice to PROMPT user "Pick Rock, Paper, or Scissors"
+    LET humanChoice = PROMPT user "Pick Rock, Paper, or Scissors"
     return humanChoice
 */
 
