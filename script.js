@@ -24,7 +24,6 @@ function getComputerChoice() {
     }
     return computerChoice
 }
-console.log(getComputerChoice())
 
 /* -PsudoCode-
 CREATE getHumanChoice()
@@ -37,4 +36,8 @@ function getHumanChoice() {
     return humanChoice
 }
 
-console.log(getHumanChoice())
+// Score Variables
+
+let humanScore = 0
+let computerScore = 0
+
