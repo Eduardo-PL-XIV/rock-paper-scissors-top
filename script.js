@@ -24,7 +24,6 @@ function getComputerChoice() {
     }
     return computerChoice.toLowerCase()
 }
-
 /* -PseudoCode-
 CREATE getHumanChoice()
     LET humanChoice = PROMPT user "Pick Rock, Paper, or Scissors"
@@ -35,11 +34,6 @@ function getHumanChoice() {
     let humanChoice = prompt("Pick Rock, Paper, or Scissors")
     return humanChoice.toLowerCase()
 }
-
-// Score Variables
-
-let humanScore = 0
-let computerScore = 0
 
 /* -PseudoCode-
 DEFINE playRound(humanChoice, computerChoice)
@@ -65,37 +59,104 @@ DEFINE playRound(humanChoice, computerChoice)
         Return "It's a Tie!"
 */
 
-function playRound(humanChoice, computerChoice) {
-    if (humanChoice == "rock" && computerChoice == "paper") {
-        computerScore++
-        return "You lose! Paper beats Rock"
-    } else if (humanChoice == "paper" && computerChoice == "scissors") {
-        computerScore++ 
-        return "You lose! Scissors beats Paper"
-    } else if (humanChoice == "scissors" && computerChoice == "rock") {
-        computerScore++ 
-        return "You lose! Rock beats Scissors"
-    } else if (computerChoice == "rock" && humanChoice == "paper"){
-        humanScore++
-        return "You win! Paper beats Rock"
-    } else if (computerChoice == "paper" && humanChoice == "scissors"){
-        humanScore++
-        return "You win! Scissors beats Paper"
-    } else if (computerChoice == "scissors" && humanChoice == "rock"){
-        humanScore++
-        return "You win! Rock beats Scissors"
+/* -PseudoCode-
+Define playGame() - Need to play 5 rounds (Call playRound() x 5) & 
+Keep track of score for both Human and Computer. After the 5 rounds, declare
+a winner -
+
+CREATE humanScore starting at 0
+    CREATE computerScore starting at 0
+
+    PLAY ROUND 1
+        Get new human choice
+        Get new computer choice
+        Pass both choices to playRound
+        Display returned result
+
+    PLAY ROUND 2
+        Get new human choice
+        Get new computer choice
+        Pass both choices to playRound
+        Display returned result
+
+    Repeat through round 5
+
+    Display final scores
+
+    IF human score is greater
+        Display human winner
+    ELSE IF computer score is greater
+        Display computer winner
+    ELSE
+        Display tie
+*/
+
+function playGame() {
+
+    let humanScore = 0;
+    let computerScore = 0;
+
+    let humanSelection;
+    let computerSelection;
+
+
+    function playRound(humanChoice, computerChoice) {
+        if (humanChoice == "rock" && computerChoice == "paper") {
+            computerScore++
+            return "You lose! Paper beats Rock."
+        } else if (humanChoice == "paper" && computerChoice == "scissors") {
+            computerScore++ 
+            return "You lose! Scissors beats Paper."
+        } else if (humanChoice == "scissors" && computerChoice == "rock") {
+            computerScore++ 
+            return "You lose! Rock beats Scissors."
+        } else if (computerChoice == "rock" && humanChoice == "paper"){
+            humanScore++
+            return "You win! Paper beats Rock."
+        } else if (computerChoice == "paper" && humanChoice == "scissors"){
+            humanScore++
+            return "You win! Scissors beats Paper."
+        } else if (computerChoice == "scissors" && humanChoice == "rock"){
+            humanScore++
+            return "You win! Rock beats Scissors."
+        }
+        else {
+            return "It's a Tie!"
+        }
     }
-    else {
-        return "It's a Tie!"
+
+    console.log("Round One")
+    humanSelection = getHumanChoice();
+    computerSelection = getComputerChoice();
+    console.log(playRound(humanSelection, computerSelection) + " Score: " + humanScore + ":" + computerScore);
+    
+    console.log("Round Two")
+    humanSelection = getHumanChoice();
+    computerSelection = getComputerChoice();
+    console.log(playRound(humanSelection, computerSelection) + " Score: " + humanScore + ":" + computerScore);
+
+    console.log("Round Three")
+    humanSelection = getHumanChoice();
+    computerSelection = getComputerChoice();
+    console.log(playRound(humanSelection, computerSelection) + " Score: " + humanScore + ":" + computerScore);
+
+    console.log("Round Four")
+    humanSelection = getHumanChoice();
+    computerSelection = getComputerChoice();
+    console.log(playRound(humanSelection, computerSelection) + " Score: " + humanScore + ":" + computerScore);
+
+    console.log("Round Five")
+    humanSelection = getHumanChoice();
+    computerSelection = getComputerChoice();
+    console.log(playRound(humanSelection, computerSelection) + " Score: " + humanScore + ":" + computerScore);
+
+    if (humanScore > computerScore) {
+        console.log("You've Won The Game!")
+    } else if (computerScore > humanScore) {
+        console.log("You've lost the game, Better luck next time!")
+    } else {
+        console.log("The Game Ends in a DRAW!!!")
     }
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-console.log("You picked: " + humanSelection)
-console.log("The Computer picked: " + computerSelection)
-
-console.log(playRound(humanSelection, computerSelection));
-console.log(humanScore);
-console.log(computerScore);
+playGame()
